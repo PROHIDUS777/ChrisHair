@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Chris Hair · Barbería en Alhaurín de la Torre (Málaga)</title>
+<title>THE CHRIS HAIR · Barbería en Alhaurín de la Torre</title>
 <meta name="description" content="The Chris Hair, tu barbería de referencia en Alhaurín de la Torre: degradados, cortes modernos y cuidado de barba desde 2018. Reserva tu cita desde el móvil, sin esperas.">
 <meta name="theme-color" content="#0F0F0F">
 <meta name="color-scheme" content="dark">
@@ -201,6 +201,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 @media (min-width:768px){.toast{bottom:28px}}
 
 /* ---------- 4. SECCIONES ---------- */
+/* Fotos locales: photo1.png (interior principal), photo2.png (interior), photo3.png (exterior), photo4.png-photo7.png (cortes). */
 
 /* NAV */
 .nav{
@@ -213,7 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-bottom-color:rgba(212,175,55,.2);box-shadow:0 10px 30px rgba(0,0,0,.45);
 }
-.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding-inline:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .brand__mark{width:38px;height:38px;flex:none;display:block;object-fit:cover;border-radius:50%;aspect-ratio:1/1}
 .brand__name{font-family:var(--font-display);font-weight:700;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
@@ -585,15 +586,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
     <div class="hero__media reveal">
       <figure class="media" style="--ratio:4/3">
-        <!-- ► SUSTITUIR FOTO (portada · interior del local):
-             borra el <div class="ph">…</div> de abajo y pon en su lugar:
-             <img src="img/interior-local.jpg" alt="Interior de la barbería The Chris Hair en Calle San Juan, Alhaurín de la Torre" width="1200" height="900" loading="eager">
-             Se conserva el encuadre 4/3 (.media) y el efecto zoom al pasar el ratón. -->
-        <div class="ph" role="img" aria-label="Marcador de foto: interior del local">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Interior del local de The Chris Hair en Calle San Juan]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
+        <img src="photo1.png" alt="Interior de la barbería The Chris Hair" width="1200" height="900" loading="eager">
       </figure>
       <span class="hero__chip"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Calle San Juan, Local 3</span>
     </div>
@@ -671,63 +664,35 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <div class="gallery" data-stagger>
 
       <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
-        <!-- ► SUSTITUIR FOTO (degradado / fade):
-             borra el <div class="ph">…</div> y pon:
-             <img src="img/degradado.jpg" alt="Barbero realizando un degradado en The Chris Hair" width="800" height="1000" loading="lazy">
-             Mismo encuadre 4/5 y mismo zoom hover (los da la clase .media). -->
-        <div class="ph" role="img" aria-label="Marcador de foto: barbero realizando un degradado">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Barbero realizando un degradado / fade]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
-        <figcaption class="media__cap">Degradado / Fade</figcaption>
+        <img src="photo2.png" alt="Otra vista del interior de The Chris Hair" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Interior de la barbería</figcaption>
       </figure>
 
       <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
-        <!-- ► SUSTITUIR FOTO (corte acabado, cliente 1):
-             <img src="img/corte-cliente-1.jpg" alt="Corte acabado en The Chris Hair" width="800" height="1000" loading="lazy"> -->
-        <div class="ph" role="img" aria-label="Marcador de foto: corte acabado, cliente 1">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Corte acabado cliente 1]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
-        <figcaption class="media__cap">Corte moderno</figcaption>
+        <img src="photo3.png" alt="Exterior de la barbería The Chris Hair" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Exterior de la barbería</figcaption>
       </figure>
 
       <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
-        <!-- ► SUSTITUIR FOTO (corte acabado, cliente 2):
-             <img src="img/corte-cliente-2.jpg" alt="Corte y peinado acabado en The Chris Hair" width="800" height="1000" loading="lazy"> -->
-        <div class="ph" role="img" aria-label="Marcador de foto: corte acabado, cliente 2">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Corte acabado cliente 2]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
-        <figcaption class="media__cap">Acabado y peinado</figcaption>
+        <img src="photo4.png" alt="Corte degradado en un adolescente" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Degradado juvenil</figcaption>
       </figure>
 
       <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
-        <!-- ► SUSTITUIR FOTO (arreglo de barba a navaja):
-             <img src="img/barba-navaja.jpg" alt="Arreglo de barba a navaja en The Chris Hair" width="800" height="1000" loading="lazy"> -->
-        <div class="ph" role="img" aria-label="Marcador de foto: arreglo de barba a navaja">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Arreglo de barba a navaja]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
-        <figcaption class="media__cap">Barba a navaja</figcaption>
+        <img src="photo5.png" alt="Otro corte moderno con degradado" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Degradado moderno</figcaption>
       </figure>
 
       <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
-        <!-- ► SUSTITUIR FOTO (equipo):
-             <img src="img/equipo.jpg" alt="El equipo de The Chris Hair" width="800" height="1000" loading="lazy"> -->
-        <div class="ph" role="img" aria-label="Marcador de foto: equipo de The Chris Hair">
-          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
-          <span class="ph__label">[FOTO REAL: Equipo de The Chris Hair]</span>
-          <span class="ph__hint">Sustituir por foto</span>
-        </div>
-        <figcaption class="media__cap">El equipo</figcaption>
+        <img src="photo6.png" alt="Corte moderno para adulto" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Corte para adulto</figcaption>
       </figure>
 
-      <!-- Sexto hueco: acceso a Instagram (decorativo; el botón de debajo es el enlace principal) -->
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <img src="photo7.png" alt="Corte infantil para niño" width="800" height="1000" loading="lazy">
+        <figcaption class="media__cap">Corte infantil</figcaption>
+      </figure>
+
       <a class="gallery__ig" href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
         <svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>
         <strong>@thechrishair</strong>
