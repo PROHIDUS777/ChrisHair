@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Chris Hair · Barbería en Alhaurín de la Torre (Málaga)</title>
+<meta name="description" content="The Chris Hair, tu barbería de referencia en Alhaurín de la Torre: degradados, cortes modernos y cuidado de barba desde 2018. Reserva tu cita desde el móvil, sin esperas.">
+<meta name="theme-color" content="#0F0F0F">
+<meta name="color-scheme" content="dark">
+
+<!-- Open Graph (añade og:image con la URL absoluta de una foto real cuando tengas dominio) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="The Chris Hair · Barbería en Alhaurín de la Torre">
+<meta property="og:description" content="Degradados, cortes modernos y cuidado de barba desde 2018. Reserva tu cita sin esperas.">
+
+<!-- Logo local usado como favicon y acceso directo móvil. -->
+<link rel="icon" id="site-favicon" type="image/jpeg" href="logo.jpeg">
+<link rel="apple-touch-icon" id="apple-touch-icon" sizes="180x180" href="logo.jpeg">
+
+<!-- Tipografías: Oswald (titulares) + Inter (cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Marca la página como "con JS" antes de pintar (los efectos de aparición solo se activan si hay JS) -->
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- SEO local: datos estructurados del negocio (sin valoraciones inventadas) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "The Chris Hair",
+  "description": "Barbería en Alhaurín de la Torre especializada en degradados, cortes modernos y cuidado de barba.",
+  "foundingDate": "2018",
+  "telephone": "+34682890037",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle San Juan, Local 3",
+    "postalCode": "29130",
+    "addressLocality": "Alhaurín de la Torre",
+    "addressRegion": "Málaga",
+    "addressCountry": "ES"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "14:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:30", "closes": "20:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "14:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/thechrishair"]
+}
+</script>
+
+<style>
+/* =====================================================================
+   THE CHRIS HAIR · Landing
+   1. Variables  2. Base  3. Componentes  4. Secciones  5. Utilidades/Motion
+   ===================================================================== */
+
+/* ---------- 1. VARIABLES ---------- */
+:root{
+  --bg:#0F0F0F;            /* negro carbón */
+  --surface:#1A1A1A;       /* tarjetas */
+  --surface-2:#141414;
+  --border:#2A2A2A;
+  --text:#FFFFFF;
+  --muted:#B3B3B3;
+  --gold:#D4AF37;
+  --gold-bright:#E5C158;
+  --gold-soft:rgba(212,175,55,.12);
+
+  --font-display:'Oswald','Montserrat',Impact,'Arial Narrow',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --nav-h:68px;
+  --radius:16px;
+  --container:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---------- 2. BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:1rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+@supports (overflow:clip){body{overflow-x:clip}}
+img,svg,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,p,figure,address{margin:0;font-style:normal}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+
+.container{width:min(100% - 40px,var(--container));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:#0F0F0F;padding:.7rem 1rem;border-radius:10px;font-weight:600;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* Iconos (sprite SVG) */
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Tipografía */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-display);font-weight:500;font-size:.82rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.h2{
+  font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;line-height:1.08;font-size:clamp(1.8rem,5.6vw,2.9rem);
+}
+.lead{color:var(--muted);font-size:1.05rem;max-width:58ch}
+.gold{color:var(--gold)}
+
+/* ---------- 3. COMPONENTES ---------- */
+
+/* Botones */
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  min-height:48px;padding:.85rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  font-family:var(--font-display);font-weight:600;font-size:.95rem;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.2;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,border-color .25s,color .25s;
+}
+/* Barrido de brillo */
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s var(--ease);
+}
+.btn .arrow{display:inline-block;transition:transform .25s var(--ease)}
+.btn--gold{background:var(--gold);color:#0F0F0F}
+.btn--ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.22)}
+.btn--lg{min-height:56px;padding:1rem 1.9rem;font-size:1.02rem}
+.btn--block{width:100%}
+.btn:active{transform:translateY(0) scale(.985)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover::before{transform:translateX(120%)}
+  .btn:hover .arrow{transform:translateX(5px)}
+  .btn--gold:hover{background:var(--gold-bright);box-shadow:0 10px 30px rgba(212,175,55,.32)}
+  .btn--ghost:hover{border-color:var(--gold);color:var(--gold-bright);box-shadow:0 10px 30px rgba(212,175,55,.12)}
+}
+
+/* Tarjeta base */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+@media (hover:hover){
+  .card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(212,175,55,.12)}
+}
+
+/* Contenedor de imagen / marcador (misma caja para <img> y para el placeholder) */
+.media{
+  position:relative;overflow:hidden;aspect-ratio:var(--ratio,4/5);
+  background:var(--surface);border-radius:var(--radius);
+}
+.media > img,.media > .ph{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ph{
+  position:relative;display:grid;place-items:center;align-content:center;gap:12px;padding:28px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%,#262626 0%,#171717 55%,#101010 100%);
+}
+.ph::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(212,175,55,.38);border-radius:calc(var(--radius) - 6px);pointer-events:none}
+.ph__icon{width:34px;height:34px;color:var(--gold)}
+.ph__label{font-weight:600;font-size:.84rem;line-height:1.45;color:#DADADA;max-width:28ch}
+.ph__hint{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7C7C7C}
+.media__cap{
+  position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);
+  padding:.35rem .75rem;border-radius:999px;
+  background:rgba(15,15,15,.8);border:1px solid rgba(212,175,55,.5);color:var(--gold-bright);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-family:var(--font-display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s var(--ease);
+}
+.media:hover .media__cap,.media:focus-within .media__cap,.media:focus .media__cap{opacity:1;transform:none}
+@media (hover:hover){.media:hover > img,.media:hover > .ph{transform:scale(1.04)}}
+.media:focus > img,.media:focus > .ph{transform:scale(1.04)}
+@media (hover:none){.media__cap{opacity:1;transform:none}}
+
+/* Toast (feedback de acciones) */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;border-radius:16px;
+  background:rgba(26,26,26,.96);border:1px solid rgba(212,175,55,.55);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);font-size:.92rem;
+  visibility:hidden;opacity:0;transform:translate(-50%,16px);
+  transition:opacity .3s,transform .3s var(--ease),visibility .3s;
+}
+.toast.is-on{visibility:visible;opacity:1;transform:translate(-50%,0)}
+.toast__action{color:var(--gold-bright);font-family:var(--font-display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center}
+.toast__action[hidden]{display:none}
+.toast__close{width:44px;height:44px;border-radius:50%;color:var(--muted);font-size:1.4rem;line-height:1}
+@media (min-width:768px){.toast{bottom:28px}}
+
+/* ---------- 4. SECCIONES ---------- */
+
+/* NAV */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);display:flex;align-items:center;
+  border-bottom:1px solid transparent;
+  transition:background-color .3s,border-color .3s,box-shadow .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s;
+}
+.nav.is-scrolled,.nav.is-open{
+  background:rgba(15,15,15,.72);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom-color:rgba(212,175,55,.2);box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.brand__mark{width:38px;height:38px;flex:none;display:block;object-fit:cover;border-radius:50%;aspect-ratio:1/1}
+.brand__name{font-family:var(--font-display);font-weight:700;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.brand__name span{color:var(--gold)}
+.nav__links,.nav__cta{display:none}
+.nav__links a{
+  position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;
+  font-family:var(--font-display);font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:#E8E8E8;
+  transition:color .25s;
+}
+.nav__links a::after{content:"";position:absolute;left:.95rem;right:.95rem;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav__links a:hover,.nav__links a[aria-current]{color:var(--gold-bright)}
+.nav__links a:hover::after,.nav__links a[aria-current]::after{transform:scaleX(1)}
+
+.nav__toggle{position:relative;width:48px;height:48px;border-radius:12px;border:1px solid var(--border);background:rgba(26,26,26,.6)}
+.nav__toggle span{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s var(--ease),opacity .2s,top .3s var(--ease)}
+.nav__toggle span:nth-child(1){top:16px}
+.nav__toggle span:nth-child(2){top:23px}
+.nav__toggle span:nth-child(3){top:30px}
+.nav.is-open .nav__toggle span:nth-child(1){top:23px;transform:rotate(45deg)}
+.nav.is-open .nav__toggle span:nth-child(2){opacity:0}
+.nav.is-open .nav__toggle span:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+.menu{
+  position:absolute;top:100%;left:0;right:0;display:grid;gap:2px;padding:8px 20px 24px;
+  background:rgba(15,15,15,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(212,175,55,.2);
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .3s,transform .3s var(--ease),visibility .3s;
+}
+.nav.is-open .menu{opacity:1;visibility:visible;transform:none}
+.menu a:not(.btn){
+  display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--border);
+  font-family:var(--font-display);font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.menu .btn{margin-top:16px}
+
+@media (min-width:900px){
+  .nav__toggle,.menu{display:none}
+  .nav__links{display:flex;gap:4px}
+  .nav__cta{display:inline-flex;min-height:44px;padding:.6rem 1.3rem}
+}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + 40px) 0 72px}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(720px 420px at 88% 8%,rgba(212,175,55,.17),transparent 62%),
+    radial-gradient(620px 420px at 0% 100%,rgba(212,175,55,.07),transparent 62%);
+}
+.hero::after{ /* guiño sutil a las rayas de poste de barbero */
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 16px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%);
+}
+.hero__grid{display:grid;gap:44px;align-items:center}
+.hero__copy{display:grid;gap:0;justify-items:start}
+.hero h1{
+  margin-top:18px;font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;line-height:1.04;font-size:clamp(2.15rem,9vw,4.4rem);
+}
+.hero__sub{margin-top:20px;color:var(--muted);font-size:1.08rem;max-width:52ch}
+.hero__cta{display:grid;gap:12px;margin-top:30px;width:100%}
+.trust{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--muted);font-size:.9rem}
+.stars{color:var(--gold);letter-spacing:.14em}
+.trust .sep{opacity:.35}
+.hero__media{position:relative;width:100%}
+.hero__media::before{content:"";position:absolute;inset:14px -12px -14px 12px;border:1px solid rgba(212,175,55,.45);border-radius:22px}
+.hero__media .media{position:relative;z-index:1;border-radius:20px;border:1px solid var(--border);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.hero__chip{
+  position:absolute;z-index:2;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;
+  padding:.5rem .9rem;border-radius:999px;font-size:.8rem;font-weight:500;
+  background:rgba(15,15,15,.82);border:1px solid rgba(212,175,55,.5);color:var(--text);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.hero__chip .i{color:var(--gold)}
+@media (min-width:560px){.hero__cta{display:flex;flex-wrap:wrap;width:auto}}
+@media (min-width:960px){
+  .hero{padding-top:calc(var(--nav-h) + 72px);padding-bottom:104px}
+  .hero__grid{grid-template-columns:1.05fr .95fr;gap:64px}
+}
+
+/* SECCIONES GENÉRICAS */
+.section{padding:76px 0}
+.section--alt{background:linear-gradient(180deg,var(--surface-2),var(--bg))}
+.section__head{display:grid;gap:14px;justify-items:start;margin-bottom:38px}
+@media (min-width:768px){.section{padding:104px 0}.section__head{margin-bottom:52px}}
+.dev-note{
+  font-size:.78rem;color:#838383;border-left:2px solid var(--gold);padding:2px 0 2px 10px;max-width:60ch;
+}
+.dev-note code{color:var(--gold-bright);font-size:.95em}
+
+/* SERVICIOS */
+.grid-services{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:640px){.grid-services{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1060px){.grid-services{grid-template-columns:repeat(4,1fr)}}
+.service{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 24px}
+.service__icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid rgba(212,175,55,.28);color:var(--gold)}
+.service__icon .i{width:26px;height:26px}
+.service h3{font-family:var(--font-display);font-weight:600;font-size:1.28rem;line-height:1.2;letter-spacing:.05em;text-transform:uppercase}
+.service p{color:var(--muted);font-size:.95rem}
+.service__foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--border);display:grid;gap:6px}
+.price{font-family:var(--font-display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;color:var(--gold)}
+.service__link{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;width:fit-content;
+  font-family:var(--font-display);font-weight:600;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);
+  transition:color .25s;
+}
+.service__link .arrow{display:inline-block;transition:transform .25s var(--ease)}
+.service__link:hover{color:var(--gold-bright)}
+.service__link:hover .arrow{transform:translateX(5px)}
+.service__badge{
+  position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:6px;
+  padding:.3rem .65rem;border-radius:999px;background:var(--gold);color:#0F0F0F;
+  font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s var(--ease);pointer-events:none;
+}
+.service__badge .i{width:1em;height:1em;stroke-width:3}
+.service.is-selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 44px rgba(212,175,55,.16);background:linear-gradient(180deg,#201d12,var(--surface) 60%)}
+.service.is-selected .service__badge{opacity:1;transform:none}
+
+/* GALERÍA */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.gallery{grid-template-columns:repeat(3,1fr);gap:18px}}
+.gallery__item{border:1px solid var(--border);transition:border-color .3s,box-shadow .3s}
+.gallery__item:hover,.gallery__item:focus-visible{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.25),0 18px 36px rgba(0,0,0,.4)}
+.gallery__ig{
+  aspect-ratio:4/5;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:16px;
+  border-radius:var(--radius);border:1px solid rgba(212,175,55,.4);
+  background:radial-gradient(100% 80% at 50% 0%,rgba(212,175,55,.16),transparent 70%),var(--surface);
+  transition:border-color .3s,transform .35s var(--ease);
+}
+.gallery__ig .i{width:38px;height:38px;color:var(--gold)}
+.gallery__ig strong{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.1em;word-break:break-word}
+.gallery__ig span{color:var(--muted);font-size:.82rem}
+@media (hover:hover){.gallery__ig:hover{border-color:var(--gold);transform:translateY(-4px)}}
+.section__cta{display:flex;justify-content:center;margin-top:40px}
+
+/* RESERVA FÁCIL */
+.booking{
+  position:relative;overflow:hidden;display:grid;gap:32px;padding:32px 22px;border-radius:24px;
+  border:1px solid rgba(212,175,55,.35);
+  background:radial-gradient(620px 320px at 100% 0%,rgba(212,175,55,.15),transparent 60%),linear-gradient(160deg,#1D1D1D,#121212);
+}
+.booking__copy{display:grid;gap:16px;justify-items:start;align-content:center}
+.booking__copy .btn{margin-top:8px;max-width:100%}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px;border-radius:14px;background:rgba(15,15,15,.6);border:1px solid var(--border);transition:border-color .3s}
+@media (hover:hover){.step:hover{border-color:rgba(212,175,55,.55)}}
+.step__num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-family:var(--font-display);font-weight:700;font-size:1.25rem}
+.step h3{font-family:var(--font-display);font-weight:600;font-size:1.12rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.step p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.step__chosen{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--gold-bright);font-size:.85rem;font-weight:600}
+.step__chosen[hidden]{display:none}
+@media (min-width:900px){.booking{grid-template-columns:1fr 1.05fr;padding:60px;gap:56px;align-items:center}}
+
+/* RESEÑAS */
+.grid-reviews{display:grid;gap:18px}
+@media (min-width:860px){.grid-reviews{grid-template-columns:repeat(3,1fr)}}
+.review{display:flex;flex-direction:column;gap:16px;padding:26px 24px}
+.review__quote{color:#D9D9D9;font-size:.98rem;line-height:1.65;flex:1}
+.review__quote.is-placeholder{color:var(--muted);font-style:italic}
+.review__who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.review__avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);border:1px solid rgba(212,175,55,.3);color:var(--gold);font-family:var(--font-display);font-weight:600}
+.review__name{font-weight:600;font-size:.95rem;line-height:1.3}
+.review__meta{color:var(--muted);font-size:.8rem}
+.reviews__more{display:flex;justify-content:center;margin-top:34px}
+.link-gold{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--gold-bright);font-family:var(--font-display);letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;font-weight:600}
+.link-gold .arrow{display:inline-block;transition:transform .25s var(--ease)}
+.link-gold:hover .arrow{transform:translateX(5px)}
+
+/* UBICACIÓN */
+.location{display:grid;gap:20px}
+@media (min-width:900px){.location{grid-template-columns:.95fr 1.05fr;gap:28px}}
+.info{padding:28px 24px;display:grid;gap:22px;align-content:start}
+@media (hover:hover){.info:hover{transform:none}}
+.status{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:.85rem;font-weight:500}
+.status[hidden]{display:none}
+.status__dot{width:9px;height:9px;border-radius:50%;background:#888}
+.status.is-open .status__dot{background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+.status.is-closed .status__dot{background:#E5564A;box-shadow:0 0 0 4px rgba(229,86,74,.16)}
+.info__row{display:grid;grid-template-columns:auto 1fr;gap:14px}
+.info__row > .i{width:22px;height:22px;color:var(--gold);margin-top:3px}
+.info__row strong{display:block;font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.info__row address,.info__row p{color:var(--muted)}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+.hours li:last-child{border-bottom:0}
+.hours li span:last-child{text-align:right;color:#DADADA}
+.hours li.is-today{color:var(--gold-bright)}
+.hours li.is-today span:last-child{color:var(--gold-bright);font-weight:600}
+.info__actions{display:grid;gap:12px}
+@media (min-width:480px){.info__actions{grid-template-columns:1fr 1fr}}
+.copy-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:.88rem;transition:color .25s}
+.copy-btn:hover{color:var(--gold-bright)}
+.copy-btn.is-done{color:#3DDC84}
+.map{
+  position:relative;overflow:hidden;min-height:340px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);
+  aspect-ratio:4/3;
+}
+@media (min-width:900px){.map{aspect-ratio:auto;min-height:100%}}
+.map__fallback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:var(--muted)}
+.map__fallback .i{width:34px;height:34px;color:var(--gold)}
+.map iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s;
+  /* Mapa en tono oscuro. Quita esta línea 'filter' si prefieres el mapa claro original. */
+  filter:invert(92%) hue-rotate(180deg) grayscale(.35) contrast(.92);
+}
+.map.is-loaded iframe{opacity:1}
+
+/* FOOTER */
+.footer{padding:56px 0 calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:#0B0B0B}
+.footer__grid{display:grid;gap:32px}
+.footer h3{font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.footer p,.footer address{color:var(--muted);font-size:.92rem}
+.footer__links{display:grid;gap:0}
+.footer__links a,.footer__links button{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:.92rem;text-align:left;transition:color .25s}
+.footer__links a:hover,.footer__links button:hover{color:var(--gold-bright)}
+.footer__bottom{margin-top:36px;padding-top:22px;border-top:1px solid var(--border);color:#7E7E7E;font-size:.82rem}
+@media (min-width:768px){.footer{padding-bottom:40px}.footer__grid{grid-template-columns:1.3fr 1fr 1fr}}
+
+/* DOCK MÓVIL (acceso rápido con el pulgar) */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(15,15,15,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(212,175,55,.22);
+  transform:translateY(110%);transition:transform .4s var(--ease);
+}
+.dock.is-visible{transform:none}
+.dock a{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;border:1px solid var(--border);
+  font-family:var(--font-display);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+}
+.dock a.dock__main{background:var(--gold);border-color:var(--gold);color:#0F0F0F;font-weight:700}
+@media (min-width:768px){.dock{display:none}}
+
+/* MODALES LEGALES */
+.modal{
+  width:min(92vw,660px);max-height:88vh;padding:0;border:1px solid rgba(212,175,55,.4);border-radius:20px;
+  background:var(--surface);color:var(--text);
+}
+.modal::backdrop{background:rgba(0,0,0,.75);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal__body{padding:28px 24px 30px;overflow:auto;max-height:88vh}
+.modal h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:1.6rem;margin-bottom:6px;padding-right:48px}
+.modal h3{font-family:var(--font-display);font-weight:600;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 6px}
+.modal p,.modal li{color:var(--muted);font-size:.93rem}
+.modal li{margin-top:4px;padding-left:14px;position:relative}
+.modal li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:1px;background:var(--gold)}
+.modal__close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;font-size:1.6rem;line-height:1;color:var(--muted);z-index:2}
+.modal__close:hover{color:var(--gold-bright)}
+.modal__todo{display:inline-block;padding:0 .35em;border-radius:4px;background:var(--gold-soft);color:var(--gold-bright)}
+
+/* TELÉFONO / RESERVA POR LLAMADA */
+.hero__call{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:18px;color:var(--muted);font-size:.95rem}
+.hero__call a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--gold-bright);font-family:var(--font-display);font-weight:600;font-size:1.1rem;letter-spacing:.08em;transition:color .25s}
+.hero__call a:hover{color:var(--text)}
+.nav__phone{display:none}
+@media (min-width:1100px){
+  .nav__phone{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 .4rem;font-family:var(--font-display);font-weight:600;font-size:.92rem;letter-spacing:.08em;color:var(--gold-bright);transition:color .25s}
+  .nav__phone:hover{color:var(--text)}
+}
+.booking__actions{display:grid;gap:12px;margin-top:8px;width:100%}
+@media (min-width:560px){.booking__actions{display:flex;flex-wrap:wrap;width:auto}}
+.booking__note{color:var(--muted);font-size:.9rem}
+.toast__actions{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px}
+.toast__actions:empty{display:none}
+
+/* ---------- 5. MOTION ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js .reveal{opacity:0}
+.js .reveal.is-visible{opacity:1;animation:fadeUp .7s var(--ease) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important}
+  .js .reveal{opacity:1}
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- Sprite SVG: emblema (mismo diseño que el favicon) + iconos de línea -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 64 64">
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F0F0F" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M29 25.25A10.5 10.5 0 1 0 29 38.75" fill="none" stroke="#D4AF37" stroke-width="5"/>
+      <path d="M39 19.5V44.5M53 19.5V44.5" fill="none" stroke="#D4AF37" stroke-width="5"/>
+      <path d="M39 32H53" stroke="#E5C158" stroke-width="2.5"/>
+      <path d="M16 52H48" stroke="#D4AF37" stroke-width="1.6"/>
+      <path d="M32 49.4 34.6 52 32 54.6 29.4 52Z" fill="#E5C158"/>
+    </symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 24 24"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="M13 7l4 4M5 19l-2 2"/></symbol>
+    <symbol id="i-comb" viewBox="0 0 24 24"><path d="M3 7h18v5H3z"/><path d="M6 12v6M9 12v6M12 12v6M15 12v6M18 12v6"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="#inicio" aria-label="The Chris Hair, ir al inicio">
+      <img class="brand__mark" src="logo.jpeg" alt="Logo de The Chris Hair" width="38" height="38">
+      <span class="brand__name">THE CHRIS <span>HAIR</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <a class="nav__phone" data-tel href="tel:+34682890037"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> <span data-phone-text>682 89 00 37</span></a>
+    <a class="btn btn--gold nav__cta" data-booking href="https://www.instagram.com/thechrishair">Reservar cita</a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="menu" id="menu">
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a class="btn btn--gold btn--lg btn--block" data-booking href="https://www.instagram.com/thechrishair">Reservar cita <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn--ghost btn--lg btn--block" data-tel href="tel:+34682890037"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Llamar · <span data-phone-text>682 89 00 37</span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy" data-stagger>
+      <p class="eyebrow">Barbería · Alhaurín de la Torre</p>
+      <h1 id="hero-title">TU BARBERÍA DE REFERENCIA EN <span class="gold">ALHAURÍN DE LA TORRE</span></h1>
+      <p class="hero__sub">Especialistas en degradados, cortes modernos y cuidado de barba desde 2018. Reserva tu sitio en segundos sin esperas.</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--gold btn--lg" data-booking href="https://www.instagram.com/thechrishair">RESERVAR CITA EN NUESTRA APP <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="#servicios">VER SERVICIOS Y PRECIOS</a>
+      </div>
+
+      <p class="hero__call"><span>¿Prefieres llamar?</span> <a data-tel href="tel:+34682890037"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> <span data-phone-text>682 89 00 37</span></a></p>
+
+      <p class="trust">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span>Valoración excelente en Google Maps</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>Más de 8 años de experiencia</span>
+      </p>
+    </div>
+
+    <div class="hero__media reveal">
+      <figure class="media" style="--ratio:4/3">
+        <!-- ► SUSTITUIR FOTO (portada · interior del local):
+             borra el <div class="ph">…</div> de abajo y pon en su lugar:
+             <img src="img/interior-local.jpg" alt="Interior de la barbería The Chris Hair en Calle San Juan, Alhaurín de la Torre" width="1200" height="900" loading="eager">
+             Se conserva el encuadre 4/3 (.media) y el efecto zoom al pasar el ratón. -->
+        <div class="ph" role="img" aria-label="Marcador de foto: interior del local">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Interior del local de The Chris Hair en Calle San Juan]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+      </figure>
+      <span class="hero__chip"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Calle San Juan, Local 3</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVICIOS ============================ -->
+<section class="section section--alt" id="servicios" aria-labelledby="servicios-title">
+  <div class="container">
+    <div class="section__head" data-stagger>
+      <p class="eyebrow">Carta de servicios</p>
+      <h2 class="h2" id="servicios-title">Servicios y tarifas</h2>
+      <p class="lead">Elige lo que necesitas y reserva en un par de toques. Sin llamadas y sin esperas.</p>
+      <!-- Nota para quien edite la web: se oculta sola con SHOW_DEV_NOTES = false en el JS -->
+      <p class="dev-note">Los precios <code>[Precio €]</code> se cambian en el bloque <code>PRICES</code> del JS (o directamente en el HTML).</p>
+    </div>
+
+    <div class="grid-services" data-stagger>
+      <article class="card service" data-service="fade">
+        <span class="service__badge"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Elegido</span>
+        <div class="service__icon"><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></div>
+        <h3>Corte de Caballero / Degradado (Fade)</h3>
+        <p>Incluye lavado y peinado.</p>
+        <div class="service__foot">
+          <span class="price" data-price="fade">[Precio €]</span>
+          <a class="service__link js-book-service" href="https://www.instagram.com/thechrishair">Reservar este servicio <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="card service" data-service="corte-barba">
+        <span class="service__badge"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Elegido</span>
+        <div class="service__icon"><svg class="i" aria-hidden="true"><use href="#i-razor"/></svg></div>
+        <h3>Corte + Arreglo de Barba</h3>
+        <p>Perfilado a navaja y toalla caliente.</p>
+        <div class="service__foot">
+          <span class="price" data-price="corte-barba">[Precio €]</span>
+          <a class="service__link js-book-service" href="https://www.instagram.com/thechrishair">Reservar este servicio <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="card service" data-service="barba">
+        <span class="service__badge"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Elegido</span>
+        <div class="service__icon"><svg class="i" aria-hidden="true"><use href="#i-comb"/></svg></div>
+        <h3>Solo Barba</h3>
+        <p>Ritual de cuidado y perfilado.</p>
+        <div class="service__foot">
+          <span class="price" data-price="barba">[Precio €]</span>
+          <a class="service__link js-book-service" href="https://www.instagram.com/thechrishair">Reservar este servicio <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="card service" data-service="infantil">
+        <span class="service__badge"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Elegido</span>
+        <div class="service__icon"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg></div>
+        <h3>Corte Infantil</h3>
+        <p>Para los más pequeños de la casa.</p>
+        <div class="service__foot">
+          <span class="price" data-price="infantil">[Precio €]</span>
+          <a class="service__link js-book-service" href="https://www.instagram.com/thechrishair">Reservar este servicio <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GALERÍA ============================ -->
+<section class="section" id="galeria" aria-labelledby="galeria-title">
+  <div class="container">
+    <div class="section__head" data-stagger>
+      <p class="eyebrow">Cortes reales</p>
+      <h2 class="h2" id="galeria-title">NUESTROS TRABAJOS</h2>
+      <p class="lead">Degradados limpios, barbas perfiladas y clientes que salen con la mejor versión de sí mismos.</p>
+    </div>
+
+    <div class="gallery" data-stagger>
+
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <!-- ► SUSTITUIR FOTO (degradado / fade):
+             borra el <div class="ph">…</div> y pon:
+             <img src="img/degradado.jpg" alt="Barbero realizando un degradado en The Chris Hair" width="800" height="1000" loading="lazy">
+             Mismo encuadre 4/5 y mismo zoom hover (los da la clase .media). -->
+        <div class="ph" role="img" aria-label="Marcador de foto: barbero realizando un degradado">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Barbero realizando un degradado / fade]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+        <figcaption class="media__cap">Degradado / Fade</figcaption>
+      </figure>
+
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <!-- ► SUSTITUIR FOTO (corte acabado, cliente 1):
+             <img src="img/corte-cliente-1.jpg" alt="Corte acabado en The Chris Hair" width="800" height="1000" loading="lazy"> -->
+        <div class="ph" role="img" aria-label="Marcador de foto: corte acabado, cliente 1">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Corte acabado cliente 1]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+        <figcaption class="media__cap">Corte moderno</figcaption>
+      </figure>
+
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <!-- ► SUSTITUIR FOTO (corte acabado, cliente 2):
+             <img src="img/corte-cliente-2.jpg" alt="Corte y peinado acabado en The Chris Hair" width="800" height="1000" loading="lazy"> -->
+        <div class="ph" role="img" aria-label="Marcador de foto: corte acabado, cliente 2">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Corte acabado cliente 2]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+        <figcaption class="media__cap">Acabado y peinado</figcaption>
+      </figure>
+
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <!-- ► SUSTITUIR FOTO (arreglo de barba a navaja):
+             <img src="img/barba-navaja.jpg" alt="Arreglo de barba a navaja en The Chris Hair" width="800" height="1000" loading="lazy"> -->
+        <div class="ph" role="img" aria-label="Marcador de foto: arreglo de barba a navaja">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Arreglo de barba a navaja]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+        <figcaption class="media__cap">Barba a navaja</figcaption>
+      </figure>
+
+      <figure class="media gallery__item" style="--ratio:4/5" tabindex="0">
+        <!-- ► SUSTITUIR FOTO (equipo):
+             <img src="img/equipo.jpg" alt="El equipo de The Chris Hair" width="800" height="1000" loading="lazy"> -->
+        <div class="ph" role="img" aria-label="Marcador de foto: equipo de The Chris Hair">
+          <svg class="i ph__icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span class="ph__label">[FOTO REAL: Equipo de The Chris Hair]</span>
+          <span class="ph__hint">Sustituir por foto</span>
+        </div>
+        <figcaption class="media__cap">El equipo</figcaption>
+      </figure>
+
+      <!-- Sexto hueco: acceso a Instagram (decorativo; el botón de debajo es el enlace principal) -->
+      <a class="gallery__ig" href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>
+        <strong>@thechrishair</strong>
+        <span>Más trabajos en Instagram</span>
+      </a>
+    </div>
+
+    <div class="section__cta">
+      <a class="btn btn--ghost btn--lg" href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer">
+        <svg class="i" aria-hidden="true"><use href="#i-ig"/></svg> Ver más cortes en @thechrishair <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESERVA FÁCIL ============================ -->
+<section class="section" id="reserva" aria-labelledby="reserva-title" style="padding-top:0">
+  <div class="container">
+    <div class="booking reveal">
+      <div class="booking__copy">
+        <p class="eyebrow">Reserva online</p>
+        <h2 class="h2" id="reserva-title">Reserva fácil desde el móvil</h2>
+        <p class="lead">Reserva en unos pocos toques desde nuestra app de Google Play, o llámanos si lo prefieres. Sin esperas.</p>
+        <div class="booking__actions">
+          <a class="btn btn--gold btn--lg" data-booking href="https://www.instagram.com/thechrishair"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Reservar en la app <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost btn--lg" data-tel href="tel:+34682890037"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Llamar · <span data-phone-text>682 89 00 37</span></a>
+        </div>
+        <p class="booking__note">App disponible en Google Play. También puedes reservar por teléfono.</p>
+      </div>
+
+      <ol class="steps" data-stagger>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">1</span>
+          <div>
+            <h3>Elige tu servicio</h3>
+            <p>Degradado, barba, corte + barba o corte infantil.</p>
+            <span class="step__chosen" id="chosen" hidden><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Elegido: <span id="chosen-name"></span></span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">2</span>
+          <div>
+            <h3>Selecciona tu barbero y hora</h3>
+            <p>Ves los huecos libres y escoges el que mejor te encaja.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">3</span>
+          <div>
+            <h3>Recibe confirmación al instante</h3>
+            <p>Tu reserva queda confirmada en el momento.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESEÑAS ============================ -->
+<section class="section section--alt" id="resenas" aria-labelledby="resenas-title">
+  <div class="container">
+    <div class="section__head" data-stagger>
+      <p class="eyebrow">Opiniones</p>
+      <h2 class="h2" id="resenas-title">LO QUE DICEN NUESTROS CLIENTES EN ALHAURÍN</h2>
+      <p class="trust" style="margin-top:0"><span class="stars" aria-hidden="true">★★★★★</span><span>Valoración excelente en Google Maps</span></p>
+      <p class="dev-note">Sustituye cada bloque <code>[Pega aquí…]</code> por una reseña real copiada de la ficha de Google Maps (texto, nombre y fecha).</p>
+    </div>
+
+    <div class="grid-reviews" data-stagger>
+      <!-- ► RESEÑA 1 · tema sugerido: puntualidad. Edita la cita, el nombre, la inicial y la fecha. -->
+      <article class="card review">
+        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="review__quote is-placeholder">[Pega aquí una reseña real de Google Maps. Tema sugerido: puntualidad y cita sin esperas.]</p>
+        <div class="review__who">
+          <span class="review__avatar" aria-hidden="true"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></span>
+          <div><p class="review__name">[Nombre del cliente]</p><p class="review__meta">[Fecha · Reseña de Google Maps]</p></div>
+        </div>
+      </article>
+
+      <!-- ► RESEÑA 2 · tema sugerido: trato cercano -->
+      <article class="card review">
+        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="review__quote is-placeholder">[Pega aquí una reseña real de Google Maps. Tema sugerido: trato cercano y ambiente.]</p>
+        <div class="review__who">
+          <span class="review__avatar" aria-hidden="true"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></span>
+          <div><p class="review__name">[Nombre del cliente]</p><p class="review__meta">[Fecha · Reseña de Google Maps]</p></div>
+        </div>
+      </article>
+
+      <!-- ► RESEÑA 3 · tema sugerido: calidad de los degradados -->
+      <article class="card review">
+        <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <p class="review__quote is-placeholder">[Pega aquí una reseña real de Google Maps. Tema sugerido: calidad de los degradados.]</p>
+        <div class="review__who">
+          <span class="review__avatar" aria-hidden="true"><svg class="i" style="width:20px;height:20px"><use href="#i-user"/></svg></span>
+          <div><p class="review__name">[Nombre del cliente]</p><p class="review__meta">[Fecha · Reseña de Google Maps]</p></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reviews__more">
+      <a class="link-gold" data-maps="view" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Ver todas las reseñas en Google Maps <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ UBICACIÓN ============================ -->
+<section class="section" id="ubicacion" aria-labelledby="ubicacion-title">
+  <div class="container">
+    <div class="section__head" data-stagger>
+      <p class="eyebrow">Ven a vernos</p>
+      <h2 class="h2" id="ubicacion-title">Ubicación, horarios y contacto</h2>
+    </div>
+
+    <div class="location">
+      <div class="card info reveal">
+        <span class="status" id="open-status" hidden><span class="status__dot"></span><span class="status__text"></span></span>
+
+        <div class="info__row">
+          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+          <div>
+            <strong>Dirección</strong>
+            <address>Calle San Juan, Local 3,<br>29130 Alhaurín de la Torre, Málaga.</address>
+            <button class="copy-btn" type="button" data-copy="Calle San Juan, Local 3, 29130 Alhaurín de la Torre, Málaga">
+              <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-btn__label">Copiar dirección</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="info__row">
+          <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+          <div>
+            <strong>Teléfono</strong>
+            <p><a class="link-gold" data-tel href="tel:+34682890037" style="text-transform:none;letter-spacing:.04em;font-size:1.15rem"><span data-phone-text>682 89 00 37</span></a></p>
+            <p style="font-size:.88rem">Llámanos para reservar tu cita.</p>
+          </div>
+        </div>
+
+        <div class="info__row">
+          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+          <div>
+            <strong>Horario</strong>
+            <!-- HORARIO EDITABLE: data-days (0=domingo … 6=sábado) y data-slots (franjas HH:MM-HH:MM separadas por comas).
+                 El texto visible y el aviso "Abierto ahora" se mantienen coherentes si cambias ambos. -->
+            <ul class="hours">
+              <li data-days="1,2,3,4,5" data-slots="09:30-14:00,16:30-20:30"><span>Lunes a Viernes</span><span>9:30 – 14:00 · 16:30 – 20:30</span></li>
+              <li data-days="6" data-slots="09:30-14:00"><span>Sábados</span><span>9:30 – 14:00</span></li>
+              <li data-days="0" data-slots=""><span>Domingos</span><span>Cerrado</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info__actions">
+          <a class="btn btn--gold" data-maps="dir" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Cómo llegar <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg> Instagram</a>
+        </div>
+      </div>
+
+      <div class="map reveal" id="map">
+        <div class="map__fallback">
+          <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+          <p>Calle San Juan, Local 3<br>Alhaurín de la Torre, Málaga</p>
+          <p style="font-size:.85rem">Si el mapa no se carga, ábrelo directamente en Google Maps.</p>
+          <a class="btn btn--ghost" data-maps="view" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+          <noscript><p style="font-size:.8rem">Activa JavaScript para ver el mapa incrustado.</p></noscript>
+        </div>
+        <iframe id="map-frame" title="Mapa: The Chris Hair, Calle San Juan, Alhaurín de la Torre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#inicio" aria-label="The Chris Hair, ir al inicio" style="margin-bottom:12px">
+          <img class="brand__mark" src="logo.jpeg" alt="Logo de The Chris Hair" width="38" height="38">
+          <span class="brand__name">THE CHRIS <span>HAIR</span></span>
+        </a>
+        <p>Barbería en Alhaurín de la Torre. Degradados, cortes modernos y cuidado de barba desde 2018.</p>
+      </div>
+
+      <div>
+        <h3>Visítanos</h3>
+        <address>Calle San Juan, Local 3<br>29130 Alhaurín de la Torre, Málaga</address>
+        <div class="footer__links" style="margin-top:6px">
+          <a data-tel href="tel:+34682890037">Reservar por teléfono: <span data-phone-text style="margin-left:.35em">682 89 00 37</span></a>
+          <a data-booking href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer">Reservar en la app (Google Play) →</a>
+          <a href="https://www.instagram.com/thechrishair" target="_blank" rel="noopener noreferrer">Instagram @thechrishair</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Legal</h3>
+        <div class="footer__links">
+          <button type="button" data-modal="modal-aviso">Aviso Legal</button>
+          <button type="button" data-modal="modal-privacidad">Política de Privacidad</button>
+          <button type="button" data-modal="modal-cookies">Política de Cookies</button>
+        </div>
+      </div>
+    </div>
+    <p class="footer__bottom">© <span id="year">2026</span> The Chris Hair. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- Acceso rápido móvil (aparece al hacer scroll) -->
+<nav class="dock" id="dock" aria-label="Acceso rápido">
+  <a class="dock__main" data-booking href="https://www.instagram.com/thechrishair">Reservar</a>
+  <a data-tel href="tel:+34682890037"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Llamar</a>
+  <a data-maps="dir" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Ir</a>
+</nav>
+
+<!-- Aviso de feedback (selección de servicio, copiar dirección…) -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast__msg"></span>
+  <span class="toast__actions"></span>
+  <button class="toast__close" type="button" aria-label="Cerrar aviso">×</button>
+</div>
+
+<!-- ============================ MODALES LEGALES (plantillas) ============================ -->
+<dialog class="modal" id="modal-aviso" aria-labelledby="t-aviso">
+  <button class="modal__close" type="button" data-close aria-label="Cerrar">×</button>
+  <div class="modal__body">
+    <h2 id="t-aviso">Aviso Legal</h2>
+    <p>Plantilla para completar con los datos fiscales del negocio y revisar con un asesor.</p>
+    <h3>Titular del sitio web</h3>
+    <ul>
+      <li>Titular: <span class="modal__todo">[Nombre o razón social]</span></li>
+      <li>NIF/CIF: <span class="modal__todo">[NIF/CIF]</span></li>
+      <li>Domicilio: <span class="modal__todo">[Domicilio fiscal]</span></li>
+      <li>Correo electrónico: <span class="modal__todo">[Email de contacto]</span></li>
+      <li>Actividad: servicios de barbería y cuidado personal.</li>
+    </ul>
+    <h3>Condiciones de uso</h3>
+    <p>El acceso a este sitio web es gratuito e implica la aceptación de estas condiciones. Los contenidos (textos, imágenes y marca) pertenecen a The Chris Hair o se usan con autorización, y no pueden reproducirse sin permiso.</p>
+    <h3>Responsabilidad y enlaces</h3>
+    <p>Se procura que la información (servicios, precios y horarios) sea correcta y esté actualizada, sin garantizarlo en todo momento. Los enlaces a terceros (Instagram, Google Maps, plataforma de citas) se rigen por sus propias condiciones.</p>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modal-privacidad" aria-labelledby="t-priv">
+  <button class="modal__close" type="button" data-close aria-label="Cerrar">×</button>
+  <div class="modal__body">
+    <h2 id="t-priv">Política de Privacidad</h2>
+    <p>Plantilla para completar y revisar con un asesor (RGPD y LOPDGDD).</p>
+    <h3>Responsable</h3>
+    <p><span class="modal__todo">[Nombre o razón social]</span> · <span class="modal__todo">[NIF/CIF]</span> · <span class="modal__todo">[Domicilio fiscal]</span> · <span class="modal__todo">[Email de contacto]</span></p>
+    <h3>Datos y finalidad</h3>
+    <p>Este sitio web no tiene formularios propios. Las reservas se gestionan en la plataforma de citas enlazada, que tiene su propia política de privacidad. Si contactas por Instagram, se aplican las condiciones de esa red social.</p>
+    <h3>Derechos</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <span class="modal__todo">[Email de contacto]</span>. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modal-cookies" aria-labelledby="t-cookies">
+  <button class="modal__close" type="button" data-close aria-label="Cerrar">×</button>
+  <div class="modal__body">
+    <h2 id="t-cookies">Política de Cookies</h2>
+    <p>Plantilla para completar y revisar con un asesor.</p>
+    <h3>Uso de cookies</h3>
+    <p>Esta web no instala cookies propias de analítica ni de publicidad. Algunos servicios de terceros incrustados pueden tratar datos técnicos (como la dirección IP) al cargarse:</p>
+    <ul>
+      <li>Google Fonts: tipografías de la web.</li>
+      <li>Google Maps: mapa incrustado de la sección Ubicación.</li>
+    </ul>
+    <p style="margin-top:12px">Si más adelante añades analítica, píxeles de publicidad u otros servicios que usen cookies no técnicas, necesitarás un banner de consentimiento y actualizar esta política. Datos de contacto: <span class="modal__todo">[Email de contacto]</span>.</p>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================================================================
+     CONFIGURACIÓN: edita solo este bloque
+     ================================================================== */
+  // 1) Reservas: teléfono, app de Google Play y enlace alternativo
+  const PHONE_DISPLAY = '682 89 00 37';          // como se muestra en la web
+  const PHONE_TEL     = '+34682890037';          // formato internacional, sin espacios (para llamar con un toque)
+  const PLAYSTORE_URL = 'https://play.google.com/store/apps/details?id=com.app.upro365.the.chris.hair&hl=es';   // app de citas en Google Play
+  const FALLBACK_BOOKING_URL = 'https://www.instagram.com/thechrishair';   // se usa mientras PLAYSTORE_URL esté vacío
+  const BOOKING_URL   = PLAYSTORE_URL || FALLBACK_BOOKING_URL;             // enlace de todos los botones "Reservar"
+  const INSTAGRAM_URL = 'https://www.instagram.com/thechrishair';
+  // 2) Búsqueda para mapa y "Cómo llegar" (para un pin exacto, usa el nombre tal cual figura en Google Maps)
+  const MAPS_QUERY    = 'The Chris Hair, Calle San Juan, Alhaurín de la Torre';
+  // 3) Precios (si dejas '[Precio €]' se muestra tal cual). Ejemplo: fade: '15 €'
+  const PRICES = {
+    'fade':        '[Precio €]',
+    'corte-barba': '[Precio €]',
+    'barba':       '[Precio €]',
+    'infantil':    '[Precio €]'
+  };
+  // 4) Pon false antes de publicar para ocultar las notas de edición (.dev-note)
+  const SHOW_DEV_NOTES = true;
+  // Nombre del parámetro que se añade al enlace de reserva al elegir un servicio
+  const SERVICE_PARAM = 'servicio';
+  /* ================================================================== */
+
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const isExternal = (u) => /^https?:\/\//i.test(u);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Enlaces de reserva / mapas / precios ---------- */
+  function buildBookingUrl(serviceKey) {
+    if (!serviceKey || /play\.google\.com/i.test(BOOKING_URL)) return BOOKING_URL;   // a Google Play no se le añaden parámetros
+    try {
+      const u = new URL(BOOKING_URL, location.href);
+      u.searchParams.set(SERVICE_PARAM, serviceKey);
+      return u.toString();
+    } catch (e) { return BOOKING_URL; }
+  }
+  function setLink(a, href) {
+    a.href = href;
+    if (isExternal(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  }
+  const applyBookingLinks = (key) => $$('[data-booking]').forEach(a => setLink(a, buildBookingUrl(key)));
+  applyBookingLinks();
+
+  // Teléfono: enlaces tel: y texto visible a partir de las constantes
+  $$('[data-tel]').forEach(a => { a.href = 'tel:' + PHONE_TEL; });
+  $$('[data-phone-text]').forEach(el => { el.textContent = PHONE_DISPLAY; });
+
+  const mapsView = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAPS_QUERY);
+  const mapsDir  = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(MAPS_QUERY);
+  $$('[data-maps="view"]').forEach(a => setLink(a, mapsView));
+  $$('[data-maps="dir"]').forEach(a => setLink(a, mapsDir));
+  $$('a[href^="https://www.instagram.com/thechrishair"]:not([data-booking])').forEach(a => setLink(a, INSTAGRAM_URL));
+
+  $$('[data-price]').forEach(el => {
+    const p = PRICES[el.dataset.price];
+    if (p) el.textContent = p;
+  });
+  if (!SHOW_DEV_NOTES) $$('.dev-note').forEach(n => n.remove());
+
+  /* ---------- Año del footer ---------- */
+  const yearEl = $('#year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Toast ---------- */
+  const toastEl = $('#toast');
+  let toastTimer;
+  function hideToast() { toastEl.classList.remove('is-on'); }
+  function showToast(msg, opts = {}) {
+    const { actions = [], duration = 4200 } = opts;
+    $('.toast__msg', toastEl).textContent = msg;
+    const box = $('.toast__actions', toastEl);
+    box.textContent = '';
+    actions.forEach(({ href, label }) => {
+      const a = document.createElement('a');
+      a.className = 'toast__action'; a.textContent = label; setLink(a, href);
+      box.appendChild(a);
+    });
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    if (duration) toastTimer = setTimeout(hideToast, duration);
+  }
+  $('.toast__close', toastEl).addEventListener('click', hideToast);
+
+  /* ---------- Nav: efecto cristal al hacer scroll + dock móvil ---------- */
+  const nav = $('#nav'), dock = $('#dock');
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-scrolled', y > 12);
+    dock.classList.toggle('is-visible', y > 420);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Menú móvil ---------- */
+  const toggle = $('.nav__toggle'), menu = $('#menu');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); hideToast(); } });
+  window.matchMedia('(min-width:900px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Aparición al hacer scroll (con escalonado) ---------- */
+  $$('[data-stagger]').forEach(group => {
+    [...group.children].forEach((child, i) => {
+      child.classList.add('reveal');
+      child.style.setProperty('--i', i);
+    });
+  });
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Enlace activo de la navegación (scrollspy) ---------- */
+  if ('IntersectionObserver' in window) {
+    const links = new Map($$('.nav__links a').map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(l => l.removeAttribute('aria-current'));
+        const a = links.get(e.target.id);
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', 'servicios', 'galeria', 'reserva', 'resenas', 'ubicacion']
+      .map(id => document.getElementById(id)).filter(Boolean).forEach(s => spy.observe(s));
+  }
+
+  /* ---------- "Reservar este servicio": destaca la tarjeta y prepara el enlace ---------- */
+  function selectService(card) {
+    const key = card.dataset.service;
+    const name = $('h3', card).textContent.trim();
+    $$('.service').forEach(c => c.classList.toggle('is-selected', c === card));
+    applyBookingLinks(key);                       // todos los botones "Reservar" llevan ya el servicio elegido
+    $('#chosen-name').textContent = name;         // y el paso 1 de "Reserva fácil" lo refleja
+    $('#chosen').hidden = false;
+    showToast('Servicio elegido: ' + name, { actions: [{ href: buildBookingUrl(key), label: 'Reservar en la app →' }, { href: 'tel:' + PHONE_TEL, label: 'Llamar' }], duration: 10000 });
+  }
+  $$('.js-book-service').forEach(a => {
+    const card = a.closest('.service');
+    setLink(a, buildBookingUrl(card.dataset.service));
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // permite abrir en pestaña nueva
+      e.preventDefault();
+      selectService(card);
+    });
+  });
+
+  /* ---------- Copiar dirección ---------- */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (err) {
+      try {
+        const t = document.createElement('textarea');
+        t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t); t.select();
+        const ok = document.execCommand('copy'); t.remove(); return ok;
+      } catch (e2) { return false; }
+    }
+  }
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const ok = await copyText(btn.dataset.copy);
+    const label = $('.copy-btn__label', btn);
+    if (ok) {
+      btn.classList.add('is-done'); label.textContent = '¡Dirección copiada!';
+      showToast('Dirección copiada al portapapeles');
+      setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Copiar dirección'; }, 2200);
+    } else {
+      showToast('No se pudo copiar. Mantén pulsada la dirección para copiarla.');
+    }
+  }));
+
+  /* ---------- Estado "Abierto ahora" (hora de Madrid) ---------- */
+  function updateOpenStatus() {
+    const el = $('#open-status'); if (!el) return;
+    const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const fmt = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    const rows = $$('.hours li[data-days]').map(li => ({
+      li,
+      days: li.dataset.days.split(',').map(Number),
+      slots: (li.dataset.slots || '').split(',').filter(Boolean).map(s => s.split('-').map(toMin))
+    }));
+    const slotsFor = (d) => (rows.find(r => r.days.includes(d)) || { slots: [] }).slots;
+
+    let day, mins;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = (t) => parts.find(p => p.type === t).value;
+      day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get('weekday')];
+      mins = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+    } catch (e) { return; }
+
+    rows.forEach(r => r.li.classList.toggle('is-today', r.days.includes(day)));
+
+    const names = ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'];
+    const today = slotsFor(day);
+    const open = today.find(([a, b]) => mins >= a && mins < b);
+    let text, state;
+    if (open) { state = 'is-open'; text = `Abierto ahora · cierra a las ${fmt(open[1])}`; }
+    else {
+      state = 'is-closed';
+      const later = today.find(([a]) => a > mins);
+      if (later) text = `Cerrado ahora · abre hoy a las ${fmt(later[0])}`;
+      else {
+        text = 'Cerrado ahora';
+        for (let i = 1; i <= 7; i++) {
+          const d = (day + i) % 7, s = slotsFor(d);
+          if (s.length) { text = `Cerrado ahora · abre ${i === 1 ? 'mañana' : names[d]} a las ${fmt(s[0][0])}`; break; }
+        }
+      }
+    }
+    el.className = 'status ' + state;
+    $('.status__text', el).textContent = text;
+    el.hidden = false;
+  }
+  updateOpenStatus();
+  setInterval(updateOpenStatus, 60000);
+
+  /* ---------- Mapa embebido con respaldo si no hay conexión ---------- */
+  const mapBox = $('#map'), frame = $('#map-frame');
+  if (frame) {
+    frame.addEventListener('load', () => { if (navigator.onLine !== false) mapBox.classList.add('is-loaded'); });
+    frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(MAPS_QUERY) + '&hl=es&z=17&output=embed';
+    window.addEventListener('offline', () => mapBox.classList.remove('is-loaded'));
+  }
+
+  /* ---------- Modales legales ---------- */
+  $$('[data-modal]').forEach(btn => btn.addEventListener('click', () => {
+    const d = document.getElementById(btn.dataset.modal);
+    if (d && typeof d.showModal === 'function') d.showModal(); else if (d) d.setAttribute('open', '');
+  }));
+  $$('dialog.modal').forEach(d => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    $('[data-close]', d).addEventListener('click', () => d.close());
+  });
+
+  /* ---------- Favicon y Apple touch icon: logo.jpeg recortado en círculo ---------- */
+  try {
+    const favicon = $('#site-favicon');
+    const appleIcon = $('#apple-touch-icon');
+    const logo = new Image();
+    logo.onload = () => {
+      const size = 180;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(logo, 0, 0, size, size);
+      ctx.restore();
+      const circularIcon = canvas.toDataURL('image/png');
+      favicon.type = 'image/png';
+      favicon.href = circularIcon;
+      appleIcon.href = circularIcon;
+    };
+    logo.src = 'logo.jpeg';
+  } catch (e) { /* Los enlaces locales logo.jpeg quedan como alternativa */ }
+})();
+</script>
+
+<!--
+==========================================================================
+ GUÍA RÁPIDA DE EDICIÓN · THE CHRIS HAIR
+==========================================================================
+
+ 1) RESERVAS: APP DE GOOGLE PLAY Y TELÉFONO
+    Abre el <script> del final y edita el bloque "CONFIGURACIÓN" (arriba del todo):
+    - PLAYSTORE_URL: ya apunta a la app de citas en Google Play (id com.app.upro365.the.chris.hair).
+      Todos los botones "Reservar" (nav, hero, bloque de reserva, footer y barra móvil) usan este enlace.
+      Si algún día la dejas vacía, esos botones llevan a FALLBACK_BOOKING_URL (Instagram).
+    - PHONE_DISPLAY / PHONE_TEL: teléfono visible (682 89 00 37) y en formato internacional (+34682890037).
+      Todos los botones y enlaces "Llamar" (nav, hero, bloque de reserva, ubicación, footer y barra móvil)
+      se actualizan solos. Cámbialo también en el JSON-LD del <head> ("telephone") y, si quieres que se vea
+      bien sin JavaScript, en el texto y en el href="tel:…" de cada enlace.
+    - Al pulsar "Reservar este servicio →" se destaca el servicio y aparece un aviso con "Reservar en la app"
+      y "Llamar". Si usas otra plataforma web que admita parámetros, ?servicio=<id> se añade al enlace
+      (cámbialo en SERVICE_PARAM); a Google Play no se le añade nada.
+    (Sin JavaScript, los botones usan el enlace de respaldo escrito en el href de cada <a>.)
+
+ 2) PRECIOS Y RESEÑAS
+    - Precios: en el bloque PRICES del JS (fade, corte-barba, barba, infantil). Sustituye '[Precio €]' por '15 €', etc.
+      También puedes escribirlos directamente en el HTML, en los <span class="price">.
+    - Reseñas: en la sección id="resenas" hay 3 <article class="review">. Pega en cada una la reseña real de tu ficha de
+      Google Maps y cambia [Nombre del cliente] y [Fecha · Reseña de Google Maps]. Quita la clase "is-placeholder" del
+      <p class="review__quote"> para que el texto se vea en color normal.
+    - Horario: edita los <li data-days data-slots> de la sección Ubicación (el aviso "Abierto ahora" se actualiza solo).
+    - Mapa: para un pin exacto, en Google Maps pulsa Compartir > Insertar un mapa, copia la URL del src y úsala en
+      frame.src (en el JS), o ajusta MAPS_QUERY con el nombre tal como aparece en Google Maps.
+    - Antes de publicar, pon SHOW_DEV_NOTES = false para ocultar las notas de edición.
+    - Aviso Legal, Privacidad y Cookies: son plantillas; rellena los datos fiscales y revísalas con un asesor.
+
+ 3) SUSTITUIR LOS 6 MARCADORES DE FOTO
+    Hay 6 huecos marcados con el texto "[FOTO REAL: …]": interior del local (hero), degradado, corte cliente 1,
+    corte cliente 2, barba a navaja y equipo. Junto a cada uno hay un comentario con el <img> listo para copiar.
+    Para cada hueco: borra el <div class="ph">…</div> y escribe en su lugar
+        <img src="img/mi-foto.jpg" alt="Descripción de la foto" loading="lazy">
+    Conserva el <figure class="media"> que lo envuelve: así se mantiene el encuadre (aspect-ratio) y el zoom hover.
+    Consejo: descarga las fotos de @thechrishair y de Google Maps, recórtalas a 4:5 (galería) y 4:3 (local),
+    y exporta en .webp o .jpg a ~1200 px de ancho. Usa solo fotos propias o con permiso.
+
+ 4) LOGO Y FAVICON
+    - Coloca el archivo local "logo.jpeg" en la misma carpeta que este HTML.
+    - Se usa como logo en la navegación y el pie de página, con recorte circular mediante CSS.
+    - También se usa como favicon y Apple touch icon; el JavaScript genera una versión PNG circular.
+      Si JavaScript está desactivado, el navegador seguirá teniendo logo.jpeg como icono de respaldo.
+==========================================================================
+-->
+</body>
+</html>
